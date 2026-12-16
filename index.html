@@ -1,0 +1,1624 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#09050d" />
+<meta name="description" content="A smooth, romantic Christmas and New Year greeting with a glowing Christmas tree and colourful fireworks. From Jap En." />
+<title>A Christmas Without Snow · From Jap En</title>
+
+<style>
+:root {
+  --bg: #09050d;
+  --pink: #ffb9ed;
+  --pink-soft: #e9a2ed;
+  --glow: rgba(237, 135, 255, .58);
+  --text: #f8eefa;
+  --muted: rgba(245, 224, 248, .68);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  color: var(--text);
+  background: radial-gradient(
+    ellipse at 52% 49%,
+    #211026 0%,
+    #100914 42%,
+    #07040a 100%
+  );
+  font-family: "Times New Roman", Georgia, "Noto Serif SC", serif;
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 53% 57%, rgba(91, 31, 94, .18), transparent 34%),
+    radial-gradient(ellipse at 12% 12%, rgba(75, 35, 89, .12), transparent 33%),
+    linear-gradient(115deg, #09050d 0%, #100816 48%, #0a050d 100%);
+}
+
+.scene.aurora {
+  background:
+    radial-gradient(ellipse at 51% 48%, rgba(33, 111, 139, .24), transparent 35%),
+    radial-gradient(ellipse at 18% 18%, rgba(49, 83, 155, .20), transparent 34%),
+    radial-gradient(ellipse at 83% 72%, rgba(126, 48, 135, .16), transparent 32%),
+    linear-gradient(120deg, #030916 0%, #07172a 48%, #09091d 100%);
+}
+
+.scene.aurora .nebula {
+  background:
+    radial-gradient(ellipse at 48% 50%, rgba(35, 189, 184, .20), transparent 31%),
+    radial-gradient(ellipse at 76% 24%, rgba(90, 105, 214, .18), transparent 29%);
+  filter: none;
+}
+
+.scene.aurora .greeting h1 {
+  color: #f1fbff;
+  text-shadow:
+    0 0 16px rgba(148, 225, 255, .42),
+    0 0 34px rgba(104, 188, 255, .22);
+}
+
+.scene.aurora .to-line { color: #e1f5ff; }
+.scene.aurora .message { color: rgba(220, 239, 255, .82); }
+.scene.aurora .signature { color: rgba(193, 226, 255, .72); }
+
+.scene.aurora .tool.active {
+  border-color: rgba(143, 225, 255, .48);
+  background: linear-gradient(
+    120deg,
+    rgba(54, 179, 190, .42),
+    rgba(84, 107, 205, .36)
+  );
+  box-shadow: 0 0 18px rgba(90, 210, 235, .18) inset;
+}
+
+#sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.nebula {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 52% 55%, rgba(150, 69, 151, .12), transparent 27%),
+    radial-gradient(ellipse at 75% 22%, rgba(94, 52, 125, .08), transparent 25%);
+  filter: none;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 5;
+  top: clamp(12px, 2.1vw, 28px);
+  right: clamp(12px, 2.1vw, 30px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 28px;
+  background: rgba(23, 15, 27, .54);
+  backdrop-filter: none;
+  box-shadow: 0 3px 12px rgba(0,0,0,.16);
+}
+
+.tool {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  color: rgba(255,255,255,.8);
+  background: transparent;
+  padding: 7px 11px;
+  font: 500 clamp(9px, .85vw, 12px)/1.1 Arial, sans-serif;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.tool:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,.2);
+  background: rgba(255,255,255,.09);
+}
+
+.tool.active {
+  color: #fff;
+  border-color: rgba(255,190,244,.35);
+  background: linear-gradient(
+    120deg,
+    rgba(221,109,207,.35),
+    rgba(130,76,177,.25)
+  );
+  box-shadow: 0 0 18px rgba(222,128,232,.12) inset;
+}
+
+.tool .ico {
+  margin-right: 4px;
+  opacity: .9;
+}
+
+.code-window {
+  position: absolute;
+  left: 3.15%;
+  top: 12.4%;
+  width: 29.8%;
+  max-width: 430px;
+  height: 71%;
+  padding: 15px 13px 12px 0;
+  color: rgba(218, 199, 229, .68);
+  border-top: 1px solid rgba(216, 185, 230, .10);
+  font: clamp(8px, .86vw, 12px)/1.9 ui-monospace,
+        SFMono-Regular, Menlo, Consolas, monospace;
+  text-shadow: none;
+  opacity: .86;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.file-name {
+  color: rgba(238,218,246,.8);
+  font-size: .82em;
+  margin-bottom: 15px;
+  letter-spacing: .12em;
+}
+
+.code-line {
+  display: flex;
+  min-height: 1.85em;
+  white-space: pre;
+}
+
+.line-no {
+  width: 27px;
+  flex: 0 0 27px;
+  text-align: right;
+  padding-right: 13px;
+  color: rgba(178,147,195,.35);
+  user-select: none;
+}
+
+.comment { color: #8f7c9e; font-style: italic; }
+.kw { color: #c79cdf; }
+.fn { color: #e8b4e7; }
+.str { color: #ecc5db; }
+
+.tree-label {
+  position: absolute;
+  z-index: 2;
+  left: 51%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  width: 43%;
+  height: 74%;
+}
+
+#treeGlow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.greeting {
+  position: absolute;
+  z-index: 3;
+  left: 61.2%;
+  top: 29%;
+  width: 34%;
+  max-width: 510px;
+  padding-left: 0;
+  text-shadow: 0 1px 18px rgba(247,190,247,.12);
+}
+
+.greeting h1 {
+  margin: 0 0 13px;
+  color: #fff7ff;
+  font-weight: 400;
+  font-style: italic;
+  font-family: "Brush Script MT", "Segoe Script", "URW Chancery L", cursive;
+  font-size: clamp(35px, 4.2vw, 66px);
+  line-height: .98;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 16px rgba(255,215,255,.2);
+}
+
+.to-line {
+  font-size: clamp(12px, 1.25vw, 17px);
+  letter-spacing: .08em;
+  color: #fff5ff;
+  margin-bottom: 17px;
+}
+
+.message {
+  white-space: pre-line;
+  color: var(--muted);
+  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(10px, 1vw, 14px);
+  line-height: 2.05;
+  letter-spacing: .12em;
+}
+
+.signature {
+  margin-top: 18px;
+  color: rgba(248,220,247,.58);
+  font-size: clamp(9px,.8vw,12px);
+  letter-spacing: .2em;
+}
+
+.bottom-note {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2%;
+  transform: translateX(-50%);
+  z-index: 3;
+  color: rgba(234,207,239,.34);
+  font: 9px/1.4 Arial, sans-serif;
+  letter-spacing: .32em;
+  white-space: nowrap;
+}
+
+.hint {
+  position: absolute;
+  left: 3.2%;
+  bottom: 3.4%;
+  color: rgba(230,210,236,.24);
+  font: 9px Arial,sans-serif;
+  letter-spacing: .18em;
+}
+
+/* 手机版布局 */
+@media (max-width: 760px) {
+  .scene { min-height: 100svh; }
+
+  .topbar {
+    top: 10px;
+    right: 10px;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .tool {
+    padding: 7px 8px;
+    font-size: 9px;
+  }
+
+  .code-window {
+    left: 3%;
+    top: 16%;
+    width: 31%;
+    font-size: 7px;
+    opacity: .58;
+  }
+
+  .line-no {
+    width: 19px;
+    flex-basis: 19px;
+    padding-right: 7px;
+  }
+
+  .tree-label {
+    left: 48%;
+    top: 54%;
+    width: 57%;
+    height: 64%;
+  }
+
+  .greeting {
+    left: 57%;
+    top: 32%;
+    width: 39%;
+  }
+
+  .greeting h1 {
+    font-size: clamp(27px, 7vw, 42px);
+  }
+
+  .to-line {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .message {
+    font-size: 9px;
+    line-height: 1.85;
+    letter-spacing: .06em;
+  }
+
+  .signature { margin-top: 9px; }
+  .bottom-note { bottom: 2%; font-size: 7px; }
+}
+
+@media (max-width: 460px) {
+  .tool {
+    padding: 6px 6px;
+    font-size: 8px;
+  }
+
+  .code-window {
+    width: 28%;
+    opacity: .42;
+  }
+
+  .greeting {
+    top: 34%;
+    left: 54%;
+    width: 43%;
+  }
+
+  .greeting h1 { font-size: 28px; }
+  .message { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene" id="scene">
+
+  <div class="nebula"></div>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 只保留两个主题按钮 -->
+  <nav class="topbar" aria-label="圣诞网页控制">
+    <button class="tool active" id="pinkTheme" type="button">
+      经典圣诞
+    </button>
+
+    <button class="tool" id="auroraTheme" type="button">
+      星空夜色
+    </button>
+  </nav>
+
+  <!-- 左边装饰代码 -->
+  <section class="code-window" aria-label="装饰代码面板">
+
+    <div class="file-name">noel.js</div>
+
+    <div class="code-line">
+      <span class="line-no">01</span>
+      <span class="comment">// A Christmas without snow</span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">02</span>
+      <span>
+        <span class="kw">const</span> tree =
+        <span class="kw">new</span>
+        <span class="fn">Pine</span>();
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">03</span>
+      <span></span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">04</span>
+      <span>
+        <span class="kw">const</span> light =
+        <span class="fn">gift.open</span>();
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">05</span>
+      <span>
+        <span class="kw">await</span> light.<span class="fn">spiral</span>();
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">06</span>
+      <span>
+        <span class="kw">const</span> dust =
+        light.<span class="fn">scatter</span>();
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">07</span>
+      <span>
+        <span class="kw">await</span> dust.<span class="fn">gather</span>();
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">08</span>
+      <span></span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">09</span>
+      <span>tree.<span class="fn">formFrom</span>(dust);</span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">10</span>
+      <span></span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">11</span>
+      <span>
+        <span class="kw">await</span> dust.<span class="fn">trace</span>(
+        <span class="str">'ribbon'</span>);
+      </span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">12</span>
+      <span>tree.tip = <span class="fn">heart</span>(dust);</span>
+    </div>
+
+    <div class="code-line">
+      <span class="line-no">13</span>
+      <span>
+        <span class="fn">write</span>(
+        <span class="str">'A little closer'</span>);
+      </span>
+    </div>
+
+  </section>
+
+  <!-- 圣诞树 -->
+  <div class="tree-label" aria-hidden="true">
+    <canvas id="treeGlow"></canvas>
+  </div>
+
+  <!-- 祝福文字 -->
+  <section class="greeting">
+
+    <h1 id="title">Christmas, with You</h1>
+
+    <div class="to-line" id="recipient">
+      TO: 那个有点特别的你
+    </div>
+
+    <div class="message" id="message">圣诞快乐。
+
+这是一个没有下雪的圣诞，
+但有灯光、有温柔，
+还有一些没说出口的小心意。
+
+愿这个夜晚的浪漫，
+刚好被你遇见；
+愿新的一年，你有期待，也有回应，
+有人惦记，有人偏爱，
+所走的每一步，都比昨天更自在。
+
+新年快乐。希望来年，
+我们还有很多个故事，慢慢写。</div>
+
+    <div class="signature" id="signature">
+      A LITTLE WISH, JUST FOR YOU · 2027
+    </div>
+
+    <div class="signature"
+      style="margin-top:8px;opacity:.78;font-size:.82em;letter-spacing:.12em;">
+      FROM Jap En
+    </div>
+
+  </section>
+
+  <div class="hint">
+    NO SNOW TONIGHT, JUST A LITTLE ROMANCE
+  </div>
+
+  <div class="bottom-note">
+    MERRY CHRISTMAS · HELLO 2027
+  </div>
+
+</main>
+
+<script>
+(() => {
+
+  const scene = document.getElementById('scene');
+  const sky = document.getElementById('sky');
+
+  const skyCtx = sky.getContext('2d', {
+    alpha: true,
+    desynchronized: true
+  });
+
+  const treeCanvas = document.getElementById('treeGlow');
+
+  const treeCtx = treeCanvas.getContext('2d', {
+    alpha: true,
+    desynchronized: true
+  });
+
+  const pinkTheme = document.getElementById('pinkTheme');
+  const auroraTheme = document.getElementById('auroraTheme');
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+  let treeW = 0;
+  let treeH = 0;
+
+  let theme = 'pink';
+  let startTime = performance.now();
+
+  let particles = [];
+  let stars = [];
+  let floaters = [];
+  let fireworks = [];
+
+  let nextFireworkAt = 0;
+
+  /* 圣诞树颜色 */
+  const palettes = {
+
+    pink: {
+      main: [43, 145, 76],
+      pale: [123, 205, 112],
+      deep: [17, 91, 48]
+    },
+
+    aurora: {
+      main: [57, 196, 112],
+      pale: [177, 255, 193],
+      deep: [18, 112, 65]
+    }
+
+  };
+
+  const ornamentColors = [
+    [255, 55, 67],
+    [255, 205, 65],
+    [75, 175, 255],
+    [255, 248, 220],
+    [225, 75, 190]
+  ];
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  /* 调整画布尺寸 */
+  function resize() {
+
+    W = scene.clientWidth;
+    H = scene.clientHeight;
+
+    /* 手机降低像素比，减少绘图负担 */
+    dpr = Math.min(
+      window.devicePixelRatio || 1,
+      W < 760 ? 1 : 1.1
+    );
+
+    for (const c of [sky, treeCanvas]) {
+
+      const rect = c === sky
+        ? scene.getBoundingClientRect()
+        : c.parentElement.getBoundingClientRect();
+
+      c.width = Math.round(rect.width * dpr);
+      c.height = Math.round(rect.height * dpr);
+
+      c.style.width = rect.width + 'px';
+      c.style.height = rect.height + 'px';
+
+    }
+
+    skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    treeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    treeW = treeCanvas.width / dpr;
+    treeH = treeCanvas.height / dpr;
+
+    makeSky();
+    makeTreeParticles();
+
+  }
+
+  /* 星空粒子 */
+  function makeSky() {
+
+    stars = Array.from(
+      {
+        length: Math.min(
+          W < 760 ? 42 : 68,
+          Math.max(28, Math.round(W * H / 26000))
+        )
+      },
+
+      () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(.35, 1.45),
+        phase: rand(0, Math.PI * 2),
+        speed: rand(.35, 1.5)
+      })
+    );
+
+    floaters = Array.from(
+      {
+        length: Math.min(
+          W < 760 ? 9 : 14,
+          Math.max(6, Math.round(W / 90))
+        )
+      },
+
+      () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(.5, 1.7),
+        speed: rand(5, 19),
+        drift: rand(-7, 7),
+        a: rand(.12, .48)
+      })
+    );
+
+    fireworks = [];
+    nextFireworkAt = 0;
+
+  }
+
+  /* 圣诞树粒子 */
+  function makeTreeParticles() {
+
+    particles = [];
+
+    const count = Math.min(
+      W < 760 ? 210 : 330,
+      Math.max(
+        W < 760 ? 150 : 220,
+        Math.round(W * H / 3900)
+      )
+    );
+
+    for (let i = 0; i < count; i++) {
+
+      const y = Math.random();
+      const spread = y * .43;
+      const x = (Math.random() * 2 - 1) * spread;
+
+      particles.push({
+        x,
+        y,
+        size: rand(.45, 1.75) * (
+          Math.random() < .08 ? 1.7 : 1
+        ),
+        phase: rand(0, 6.28),
+        speed: rand(.7, 2.7),
+        alpha: rand(.32, .96),
+        hue: Math.random()
+      });
+
+    }
+
+    /* 树枝灯光 */
+    for (let row = 0; row < 9; row++) {
+
+      const y = .20 + row * .075;
+      const half = y * .43;
+
+      for (let j = 0; j < 20; j++) {
+
+        const t = j / 19;
+
+        const x = (t * 2 - 1) * half *
+          (.65 + .12 * Math.sin(row * 1.4));
+
+        particles.push({
+          x,
+          y: y + Math.sin(t * Math.PI * 2 + row) * .008,
+          size: rand(.55, 1.35),
+          phase: rand(0, 6.28),
+          speed: rand(1, 3),
+          alpha: rand(.4, .9),
+          hue: Math.random(),
+          garland: true
+        });
+
+      }
+
+    }
+
+    /* 彩色圣诞球 */
+    for (let i = 0; i < 25; i++) {
+
+      const y = rand(.13, .91);
+      const maxX = y * .43;
+
+      particles.push({
+
+        x: rand(-maxX * .91, maxX * .91),
+        y,
+
+        size: rand(1.8, 3.5),
+        phase: rand(0, 6.28),
+        speed: rand(1.7, 4.2),
+        alpha: rand(.72, 1),
+
+        hue: 0,
+        ornament: true,
+
+        color: ornamentColors[
+          Math.floor(Math.random() * ornamentColors.length)
+        ]
+
+      });
+
+    }
+
+    /* 金色螺旋灯串 */
+    for (let i = 0; i < 34; i++) {
+
+      const y = .18 + (i / 80) * .70;
+      const half = y * .43;
+
+      particles.push({
+
+        x: Math.sin(y * 30) * half * .82,
+        y,
+
+        size: rand(1.1, 2.0),
+        phase: rand(0, 6.28),
+        speed: rand(2.0, 5.0),
+        alpha: rand(.55, .95),
+
+        hue: 0,
+        ornament: true,
+        color: [255, 218, 105]
+
+      });
+
+    }
+
+  }
+
+  /* 圣诞树位置 */
+  function treeGeometry() {
+
+    const mobile = W < 760;
+
+    const cx = W * (mobile ? .40 : .505);
+    const top = H * (mobile ? .22 : .19);
+    const base = H * (mobile ? .82 : .83);
+
+    const half = Math.min(
+      W * (mobile ? .13 : .105),
+      H * .32
+    );
+
+    return {
+      cx,
+      top,
+      base,
+      half,
+      h: base - top
+    };
+
+  }
+
+  /* 星星闪烁 */
+  function drawSparkle(ctx, x, y, radius, color, alpha = 1) {
+
+    ctx.save();
+
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+
+    ctx.shadowColor = color;
+    ctx.shadowBlur = radius * 3.5;
+
+    ctx.lineWidth = Math.max(.7, radius * .22);
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius * .42, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+
+    ctx.moveTo(x - radius * 1.8, y);
+    ctx.lineTo(x + radius * 1.8, y);
+
+    ctx.moveTo(x, y - radius * 1.8);
+    ctx.lineTo(x, y + radius * 1.8);
+
+    ctx.stroke();
+
+    ctx.restore();
+
+  }
+
+  /* 北斗七星与北极星 */
+  function drawConstellations(ctx, time) {
+
+    const mobile = W < 760;
+
+    const points = [
+
+      [.105, .125],
+      [.155, .105],
+      [.205, .135],
+      [.165, .185],
+      [.215, .205],
+      [.255, .235],
+      [.300, .260]
+
+    ].map(([x, y]) => ({
+      x: W * (mobile ? x * .88 : x),
+      y: H * (mobile ? y * .88 : y)
+    }));
+
+    ctx.save();
+
+    ctx.strokeStyle = 'rgba(157, 220, 255, .38)';
+    ctx.lineWidth = 1;
+
+    ctx.setLineDash([2, 5]);
+
+    ctx.shadowColor = 'rgba(115, 202, 255, .42)';
+    ctx.shadowBlur = 7;
+
+    ctx.beginPath();
+
+    [
+      [0,1],
+      [1,2],
+      [2,3],
+      [3,0],
+      [3,4],
+      [4,5],
+      [5,6]
+    ].forEach(([a, b]) => {
+
+      ctx.moveTo(points[a].x, points[a].y);
+      ctx.lineTo(points[b].x, points[b].y);
+
+    });
+
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    points.forEach((p, i) => {
+
+      const pulse =
+        .76 + .24 * Math.sin(time * .0018 + i * .9);
+
+      drawSparkle(
+        ctx,
+        p.x,
+        p.y,
+        i === 6 ? 4.2 : 3.0,
+        '#d8f1ff',
+        pulse
+      );
+
+    });
+
+    ctx.font =
+      `${Math.max(9, Math.min(12, W * .010))}px Arial, sans-serif`;
+
+    ctx.fillStyle = 'rgba(208, 235, 255, .78)';
+    ctx.shadowBlur = 7;
+    ctx.shadowColor = '#6bbfff';
+
+    ctx.fillText(
+      '北斗七星',
+      points[6].x - 5,
+      points[6].y + 18
+    );
+
+    /* 北极星 */
+    const polaris = {
+      x: W * (mobile ? .085 : .075),
+      y: H * .065
+    };
+
+    const northPulse =
+      .76 + .24 * Math.sin(time * .0022);
+
+    drawSparkle(
+      ctx,
+      polaris.x,
+      polaris.y,
+      4.6,
+      '#ffe7a8',
+      northPulse
+    );
+
+    ctx.font =
+      `${Math.max(9, Math.min(11, W * .009))}px Arial, sans-serif`;
+
+    ctx.fillStyle = 'rgba(255, 231, 184, .82)';
+
+    ctx.fillText(
+      '北极星',
+      polaris.x + 9,
+      polaris.y - 6
+    );
+
+    ctx.restore();
+
+  }
+
+  /* 发射彩色烟花 */
+  function launchFirework(time) {
+
+    const burstPalette = [
+
+      '#ff2878',
+      '#ff8a00',
+      '#fff23b',
+      '#35e8ff',
+      '#7b61ff',
+      '#ff4fd8',
+      '#ffffff',
+      '#55ff9a'
+
+    ];
+
+    const shuffled = burstPalette
+      .slice()
+      .sort(() => Math.random() - .5);
+
+    const minSide = Math.min(W, H);
+
+    const x = rand(W * .12, W * .90);
+    const y = rand(H * .105, H * .405);
+
+    const count = W < 760 ? 26 : 36;
+
+    fireworks.push({
+
+      x,
+      y,
+
+      start: time,
+      duration: rand(1750, 2250),
+
+      radius: rand(
+        minSide * .095,
+        minSide * .145
+      ),
+
+      sparks: Array.from(
+        { length: count },
+        (_, i) => ({
+
+          angle:
+            (Math.PI * 2 * i / count) + rand(-.035, .035),
+
+          speed: rand(.72, 1.22),
+          size: rand(1.7, 3.0),
+          color: shuffled[i % shuffled.length],
+          flicker: rand(.72, 1.0)
+
+        })
+      )
+
+    });
+
+  }
+
+  /* 绘制烟花 */
+  function drawFireworks(ctx, time) {
+
+    if (
+      fireworks.length < (W < 760 ? 2 : 3) &&
+      time >= nextFireworkAt
+    ) {
+
+      launchFirework(time);
+
+      nextFireworkAt = time + rand(
+        W < 760 ? 1450 : 1050,
+        W < 760 ? 2100 : 1650
+      );
+
+    }
+
+    fireworks = fireworks.filter(
+      f => time - f.start < f.duration
+    );
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (const f of fireworks) {
+
+      const age = Math.max(
+        0,
+        Math.min(1, (time - f.start) / f.duration)
+      );
+
+      const fade = Math.pow(1 - age, 1.05);
+
+      /* 烟花中心短暂闪光，不绘制圆形外框 */
+      if (age < .16) {
+
+        ctx.globalAlpha =
+          (1 - age / .16) * .98;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = '#fff1a8';
+        ctx.shadowBlur = 30;
+
+        ctx.beginPath();
+
+        ctx.arc(
+          f.x,
+          f.y,
+          3 + age * 18,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fill();
+
+      }
+
+      for (const s of f.sparks) {
+
+        const dist = f.radius * s.speed * age;
+        const gravity = f.radius * .25 * age * age;
+
+        const x =
+          f.x + Math.cos(s.angle) * dist;
+
+        const y =
+          f.y + Math.sin(s.angle) * dist + gravity;
+
+        const tailAge = Math.max(0, age - .105);
+
+        const tx =
+          f.x + Math.cos(s.angle) *
+          f.radius * s.speed * tailAge;
+
+        const ty =
+          f.y + Math.sin(s.angle) *
+          f.radius * s.speed * tailAge +
+          f.radius * .25 * tailAge * tailAge;
+
+        const sparkle =
+          .78 + .22 * Math.sin(
+            time * .018 + s.angle * 9
+          ) * s.flicker;
+
+        ctx.strokeStyle = s.color;
+        ctx.globalAlpha = fade * sparkle;
+        ctx.lineWidth = s.size * 1.8;
+
+        ctx.shadowBlur = 0;
+
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        ctx.globalAlpha = fade * sparkle;
+
+        ctx.beginPath();
+        ctx.arc(x, y, s.size * 1.15, 0, Math.PI * 2);
+
+        ctx.fillStyle = s.color;
+        ctx.fill();
+
+        /* 每朵烟花混合不同颜色 */
+        ctx.globalAlpha = fade * .88;
+
+        ctx.beginPath();
+        ctx.arc(x, y, s.size * .48, 0, Math.PI * 2);
+
+        ctx.fillStyle = '#fffbe8';
+        ctx.fill();
+
+      }
+
+    }
+
+    ctx.restore();
+
+  }
+
+  /* 绘制整片夜空 */
+  function drawSky(time) {
+
+    const ctx = skyCtx;
+
+    ctx.clearRect(0, 0, W, H);
+
+    /* 背景微光 */
+    const g = ctx.createRadialGradient(
+      W * .51,
+      H * .58,
+      0,
+      W * .51,
+      H * .58,
+      Math.max(W, H) * .55
+    );
+
+    g.addColorStop(0, 'rgba(70,42,22,.24)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    /* 背景星星 */
+    for (const s of stars) {
+
+      const twinkle =
+        .22 + .65 * (
+          .5 + .5 * Math.sin(
+            time * .001 * s.speed + s.phase
+          )
+        );
+
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+
+      ctx.fillStyle =
+        `rgba(255,226,178,${twinkle * .78})`;
+
+      ctx.fill();
+
+    }
+
+    const p = palettes[theme];
+
+    /*
+      圣诞树光晕直接画在整页背景画布，
+      使用椭圆径向渐变，避免出现方形画布边缘。
+    */
+    const geo = treeGeometry();
+
+    const glowX = geo.cx;
+    const glowY = geo.top + (geo.base - geo.top) * .55;
+
+    const glowRX = W < 760
+      ? W * .52
+      : W * .34;
+
+    const glowRY = H * (W < 760 ? .37 : .36);
+
+    const stretchY = glowRY / glowRX;
+
+    ctx.save();
+
+    ctx.translate(glowX, glowY);
+    ctx.scale(1, stretchY);
+
+    const ambient = ctx.createRadialGradient(
+      0, 0, 0,
+      0, 0, glowRX
+    );
+
+    if (theme === 'aurora') {
+
+      ambient.addColorStop(0, 'rgba(78,230,164,.115)');
+      ambient.addColorStop(.28, 'rgba(78,230,164,.060)');
+      ambient.addColorStop(.58, 'rgba(78,230,164,.018)');
+
+    } else {
+
+      ambient.addColorStop(0, 'rgba(48,160,82,.075)');
+      ambient.addColorStop(.28, 'rgba(48,160,82,.040)');
+      ambient.addColorStop(.58, 'rgba(48,160,82,.012)');
+
+    }
+
+    ambient.addColorStop(.82, 'rgba(48,160,82,.002)');
+    ambient.addColorStop(1, 'rgba(0,0,0,0)');
+
+    ctx.fillStyle = ambient;
+
+    ctx.fillRect(
+      -glowX,
+      -glowY / stretchY,
+      W,
+      H / stretchY
+    );
+
+    ctx.restore();
+
+    /* 星空模式 */
+    if (theme === 'aurora') {
+
+      drawConstellations(ctx, time);
+      drawFireworks(ctx, time);
+
+    }
+
+    /* 缓慢漂浮的微光 */
+    for (const f of floaters) {
+
+      f.y -= f.speed * .012;
+
+      f.x += Math.sin(time * .0005 + f.y) * .08;
+
+      if (f.y < -5) {
+
+        f.y = H + 5;
+        f.x = Math.random() * W;
+
+      }
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+
+      ctx.fillStyle =
+        `rgba(${p.pale.join(',')},${f.a})`;
+
+      ctx.fill();
+
+    }
+
+  }
+
+  /* 绘制圣诞树 */
+  function drawTree(time) {
+
+    const ctx = treeCtx;
+
+    const tw = treeW;
+    const th = treeH;
+
+    ctx.clearRect(0, 0, tw, th);
+
+    const p = palettes[theme];
+    const geo = treeGeometry();
+
+    const treeCenterX = W * (
+      W < 760 ? .48 : .51
+    );
+
+    const localCx =
+      geo.cx - (treeCenterX - tw / 2);
+
+    const localTop =
+      geo.top - (H * .50 - th / 2);
+
+    const localBase =
+      geo.base - (H * .50 - th / 2);
+
+    const half = geo.half;
+    const treeHeight = localBase - localTop;
+
+    const reveal = reducedMotion
+      ? 1
+      : Math.min(
+          1,
+          Math.max(
+            0,
+            (time - startTime - 250) / 1900
+          )
+        );
+
+    const pulse = theme === 'aurora'
+      ? .95 + .20 * Math.sin(time * .0024)
+      : .86 + .14 * Math.sin(time * .0017);
+
+    ctx.save();
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (const pt of particles) {
+
+      if (pt.y > reveal) continue;
+
+      const py = localTop + pt.y * treeHeight;
+      const px = localCx + pt.x * half * 2;
+
+      const twinkle = pt.ornament
+
+        ? .18 + .82 * (
+            .5 + .5 * Math.sin(
+              time * .0018 * pt.speed + pt.phase
+            )
+          )
+
+        : .38 + .62 * (
+            .5 + .5 * Math.sin(
+              time * .001 * pt.speed + pt.phase
+            )
+          );
+
+      const brightness =
+        theme === 'aurora' ? 1.28 : 1;
+
+      const alpha = Math.min(
+        1,
+        pt.alpha * twinkle * pulse * brightness
+      );
+
+      const rgb = pt.ornament
+        ? pt.color
+        : (
+            pt.hue > .82
+              ? p.pale
+              : (
+                  pt.hue > .38
+                    ? p.main
+                    : p.deep
+                )
+          );
+
+      /* 不使用大量阴影，减少手机绘图负担 */
+      ctx.beginPath();
+
+      ctx.arc(
+        px,
+        py,
+        pt.size * (
+          pt.ornament ? 1 + twinkle * .28 : 1
+        ),
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle =
+        `rgba(${rgb.join(',')},${alpha})`;
+
+      ctx.shadowBlur = 0;
+
+      if (pt.ornament) {
+
+        ctx.beginPath();
+        ctx.arc(px, py, pt.size * 2.0, 0, Math.PI * 2);
+
+        ctx.fillStyle =
+          `rgba(${rgb.join(',')},${alpha * (
+            theme === 'aurora' ? .12 : .08
+          )})`;
+
+        ctx.fill();
+
+      }
+
+      ctx.beginPath();
+
+      ctx.arc(
+        px,
+        py,
+        pt.size * (
+          pt.ornament ? 1 + twinkle * .28 : 1
+        ),
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle =
+        `rgba(${rgb.join(',')},${alpha})`;
+
+      ctx.fill();
+
+      if (
+        pt.ornament &&
+        twinkle > (theme === 'aurora' ? .64 : .78)
+      ) {
+
+        ctx.beginPath();
+        ctx.arc(px, py, pt.size * 2.3, 0, Math.PI * 2);
+
+        ctx.fillStyle =
+          `rgba(${rgb.join(',')},${alpha * (
+            theme === 'aurora' ? .24 : .16
+          )})`;
+
+        ctx.fill();
+
+        if (
+          theme === 'aurora' &&
+          twinkle > .86 &&
+          pt.size > 1.4
+        ) {
+
+          ctx.strokeStyle =
+            `rgba(255,245,220,${alpha * .72})`;
+
+          ctx.lineWidth = .65;
+
+          ctx.beginPath();
+
+          ctx.moveTo(px - 4, py);
+          ctx.lineTo(px + 4, py);
+
+          ctx.moveTo(px, py - 4);
+          ctx.lineTo(px, py + 4);
+
+          ctx.stroke();
+
+        }
+
+      }
+
+    }
+
+    ctx.shadowBlur = 0;
+
+    /* 圣诞树顶部金色星星 */
+    const starY = localTop - 8;
+
+    ctx.translate(localCx, starY);
+    ctx.rotate(time * .00018);
+
+    ctx.beginPath();
+
+    for (let i = 0; i < 10; i++) {
+
+      const r = i % 2 === 0 ? 7.5 : 2.8;
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+
+    }
+
+    ctx.closePath();
+
+    ctx.fillStyle = 'rgba(255,224,112,.98)';
+    ctx.shadowColor = 'rgba(255,190,55,1)';
+    ctx.shadowBlur = 0;
+
+    ctx.fill();
+
+    ctx.restore();
+
+  }
+
+  /* 动画循环：限制约30 FPS */
+  let lastFrameTime = 0;
+
+  function frame(time) {
+
+    if (
+      !document.hidden &&
+      time - lastFrameTime >= 33
+    ) {
+
+      lastFrameTime = time;
+
+      drawSky(time);
+      drawTree(time);
+
+    }
+
+    requestAnimationFrame(frame);
+
+  }
+
+  /* 页面隐藏时暂停绘制，节省资源 */
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+
+      if (!document.hidden) {
+        lastFrameTime = 0;
+      }
+
+    }
+  );
+
+  /* 切换主题 */
+  function setTheme(next) {
+
+    theme = next;
+
+    scene.classList.toggle(
+      'aurora',
+      next === 'aurora'
+    );
+
+    if (next === 'aurora') {
+
+      fireworks = [];
+      nextFireworkAt = performance.now() + 140;
+
+    } else {
+
+      fireworks = [];
+
+    }
+
+    pinkTheme.classList.toggle(
+      'active',
+      next === 'pink'
+    );
+
+    auroraTheme.classList.toggle(
+      'active',
+      next === 'aurora'
+    );
+
+    const root = document.documentElement;
+
+    if (next === 'aurora') {
+
+      root.style.setProperty('--pink', '#b6f8e7');
+      root.style.setProperty('--pink-soft', '#9be4ec');
+      root.style.setProperty(
+        '--glow',
+        'rgba(110,240,220,.58)'
+      );
+
+    } else {
+
+      root.style.setProperty('--pink', '#ffb9ed');
+      root.style.setProperty('--pink-soft', '#e9a2ed');
+      root.style.setProperty(
+        '--glow',
+        'rgba(237,135,255,.58)'
+      );
+
+    }
+
+  }
+
+  /* 两个主题按钮 */
+  pinkTheme.addEventListener(
+    'click',
+    () => setTheme('pink')
+  );
+
+  auroraTheme.addEventListener(
+    'click',
+    () => setTheme('aurora')
+  );
+
+  /* 屏幕尺寸改变时重新绘制 */
+  window.addEventListener(
+    'resize',
+    resize,
+    { passive: true }
+  );
+
+  resize();
+
+  if (reducedMotion) {
+
+    drawSky(performance.now());
+    drawTree(performance.now());
+
+  } else {
+
+    requestAnimationFrame(frame);
+
+  }
+
+})();
+</script>
+
+</body>
+</html>
